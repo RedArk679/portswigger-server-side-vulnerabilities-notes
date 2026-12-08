@@ -2,21 +2,7 @@
 
 Use this workflow in every Academy lab. The objective is to understand why the request behaves as it does, not to copy a payload.
 
-```mermaid
-flowchart TD
- A[Read lab objective] --> B[Browse feature normally]
- B --> C[Capture traffic in Burp Proxy]
- C --> D[Find input and trust boundary]
- D --> E[Send request to Repeater]
- E --> F[Keep baseline unchanged]
- F --> G[Form one hypothesis]
- G --> H[Change one variable]
- H --> I[Send and compare]
- I --> J{Evidence supports hypothesis?}
- J -- No --> G
- J -- Yes --> K[Validate lab impact]
- K --> L[Record evidence and remediation]
-```
+![Burp testing workflow poster](images/burp-workflow.svg)
 
 ## Burp: what to inspect
 
