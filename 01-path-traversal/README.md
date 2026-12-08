@@ -10,25 +10,9 @@ A website may load an image using a filename supplied in a request. If the serve
 
 ![01-path-traversal poster](../images/path-traversal.svg)
 
-## Lab: File path traversal, simple case — Apprentice
+## Lab walkthrough
 
-[Open official lab](https://portswigger.net/web-security/learning-paths/server-side-vulnerabilities-apprentice/path-traversal)
-
-### Guided procedure
-
-1. Start the lab and browse a product page.
-2. Open Burp **Proxy → HTTP history**.
-3. Find the request that loads a product image or other file.
-4. Identify the filename parameter/path segment.
-5. Right-click → **Send to Repeater**.
-6. Send the original request unchanged. This is your baseline.
-7. Observe status, content type, response length, and especially the response body.
-8. Test the path traversal pattern from the official learning material, adjusting directory depth based on the request's path context.
-9. Send the modified request and inspect whether the response contains the designated lab file.
-10. A changed status or response length is only a clue. Confirm the actual returned content and the lab completion indicator.
-11. Save the exact successful request and explain why it resolved outside the intended directory.
-
-**Walkthrough status:** procedure prepared; exact successful request must be captured from the live lab before it is marked verified.
+The complete step-by-step procedure is in [File path traversal, simple case](labs/file-path-traversal-simple-case.md).
 
 ## Troubleshooting
 
