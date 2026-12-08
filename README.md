@@ -32,7 +32,7 @@ Each lab record should include: objective and difficulty; simple explanation; at
 
 ## Visual learning
 
-Diagrams use Mermaid so GitHub renders them directly. Keep diagrams simple: show the browser, request, server-side component, trust boundary, response, and decision points.
+Diagrams are colourful SVG poster images with numbered steps, icons, arrows and clear security concepts. They render directly on GitHub and remain crisp when resized. See the [poster gallery](images/README.md).
 
 ## Responsible use
 
