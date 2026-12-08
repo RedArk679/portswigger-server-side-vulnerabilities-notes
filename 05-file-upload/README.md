@@ -6,14 +6,7 @@ Official material: [File upload vulnerabilities](https://portswigger.net/web-sec
 
 An upload feature is unsafe when the server trusts the filename, extension, MIME type, or content without validating what is actually stored and how it will be served.
 
-```mermaid
-flowchart TD
- A[User uploads file] --> B[Server validates]
- B --> C{Validation and storage safe?}
- C -- Yes --> D[Store safely; serve as inert content]
- C -- No --> E[Unexpected file type or unsafe location]
- E --> F[Possible disclosure or code execution]
-```
+![05-file-upload poster](../images/file-upload.svg)
 
 ## What to inspect
 
@@ -24,3 +17,20 @@ flowchart TD
 - Whether the server renames files and prevents path manipulation.
 
 In the lab, capture the upload request, replay it in Repeater, change one property at a time, and verify where/how the uploaded file is served. Official [file upload labs](https://portswigger.net/web-security/file-upload).
+
+
+## FFUF alternative — what it can and cannot do
+
+FFUF is not a practical replacement for Burp Repeater when testing multipart upload bodies, file contents, MIME types or filename handling. Use Repeater to modify one upload property at a time.
+
+FFUF can help with a separate discovery step, such as checking whether a lab exposes a known uploaded-file retrieval path:
+
+```bash
+ffuf -u 'https://YOUR-LAB-ID.web-security-academy.net/FUZZ' -w content-paths.txt -mc all -ac
+```
+
+- Keep the target restricted to your Academy lab.
+- Use only paths relevant to the upload workflow.
+- Confirm any result manually; a discovered path does not prove an upload vulnerability.
+
+**Best tool:** Repeater for upload testing; FFUF only for authorized content-path discovery.
