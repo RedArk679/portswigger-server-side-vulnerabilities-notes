@@ -9,17 +9,7 @@ Identify a valid username by observing a consistent difference between the appli
 
 ## Mental model
 
-```mermaid
-flowchart TD
- A[Submit login request] --> B[Server checks username]
- B --> C{Username exists?}
- C -- No --> D[Invalid username response]
- C -- Yes --> E[Password verification]
- E --> F[Different response may reveal valid account]
- D --> G[Compare responses]
- F --> G
- G --> H[Confirm candidate consistently]
-```
+![Username enumeration workflow poster](../../images/username-enumeration.svg)
 
 ## Step-by-step in Burp
 
@@ -42,16 +32,7 @@ flowchart TD
 
 A response-length difference is a **signal to investigate**, not proof by itself. The server may include different error text, dynamic tokens, or other content. Open the response body and identify the exact difference.
 
-```mermaid
-flowchart LR
- A[Invalid username request] --> B[Record response]
- C[Candidate username request] --> D[Record response]
- B --> E[Compare body and length]
- D --> E
- E --> F{Repeatable difference?}
- F -- No --> G[Try another candidate / inspect noise]
- F -- Yes --> H[Inspect exact text and confirm]
-```
+![Username enumeration workflow poster](../../images/username-enumeration.svg)
 
 ## Common mistakes
 
@@ -72,3 +53,23 @@ flowchart LR
 ## Why this matters in a real assessment
 
 Username enumeration can make later password attacks more efficient and can reveal account existence. Report the issue with evidence, affected endpoint, practical impact, and remediation such as generic authentication errors and consistent response behavior. Rate limiting and monitoring are also important, but do not replace safe response design.
+
+
+## FFUF alternative — automate the username comparison
+
+FFUF can submit a supplied username list while keeping the rest of the captured login request unchanged.
+
+1. Capture the login POST request in Burp and save a sanitized copy as `login.req`.
+2. Replace only the username value in the request with `FUZZ`. Keep the password, cookies, CSRF token and other fields as required by the live lab.
+3. Use a candidate list supplied for the Academy exercise.
+
+```bash
+ffuf -request login.req -request-proto https -w usernames.txt -mc all -ac
+```
+
+- Review response size, words, lines, status and redirects for outliers.
+- Re-send interesting candidates in Burp Repeater and inspect the exact response body.
+- If the lab uses a dynamic CSRF token, refresh the request before running FFUF; an expired token can make all responses misleading.
+- A different response length is only a lead. Repeat the comparison and verify the candidate using the lab's intended workflow.
+
+**When to choose which tool:** FFUF is useful for comparing a username list; Repeater is better for understanding why two individual responses differ.
