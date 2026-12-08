@@ -12,13 +12,7 @@
 
 ## Visual attack path
 
-```mermaid
-flowchart TD
- A[Starting point] --> B[Request / input]
- B --> C[Server-side behavior]
- C --> D[Evidence]
- D --> E[Lab objective]
-```
+![templates poster](../images/lab-template.svg)
 
 ## Reconnaissance
 
