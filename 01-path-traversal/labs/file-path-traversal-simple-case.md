@@ -95,14 +95,14 @@ ffuf -request image.req -request-proto https -w traversal-values.txt -mc all -ac
 
 Use Repeater to inspect any interesting response. Keep the target limited to your Academy lab.
 
-## Common problems
+## Troubleshooting
 
 - **404 or empty response:** check the parameter name and the number of parent-directory steps.
 - **Image still returned:** confirm you edited the image request, not a page request.
 - **Request fails in FFUF:** the saved request may contain expired cookies or other session-specific headers; refresh it in Burp.
 - **Only status codes differ:** inspect the body and content type before drawing a conclusion.
 
-## Root cause and remediation
+## Remediation
 
 The server trusts a client-controlled path. A secure implementation should map an opaque file identifier to a server-controlled file, canonicalize the resolved path, verify it remains inside the permitted directory, and deny access otherwise.
 
