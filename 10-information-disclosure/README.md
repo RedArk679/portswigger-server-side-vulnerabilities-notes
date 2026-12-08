@@ -6,14 +6,7 @@ Official material: [Information disclosure](https://portswigger.net/web-security
 
 Information disclosure occurs when an application reveals information that users do not need and should not receive. The information may help someone understand the system or find further attack paths.
 
-```mermaid
-flowchart TD
- A[Request] --> B[Application response]
- B --> C{Unnecessary sensitive detail?}
- C -- No --> D[Expected response]
- C -- Yes --> E[Information disclosure]
- E --> F[Assess sensitivity and impact]
-```
+![10-information-disclosure poster](../images/information-disclosure.svg)
 
 ## What to inspect
 
@@ -23,3 +16,19 @@ flowchart TD
 - Response headers that reveal unnecessary implementation details.
 
 Assess the sensitivity and practical impact; not every disclosed technology detail is a security vulnerability. Official [information disclosure labs](https://portswigger.net/web-security/information-disclosure).
+
+
+## FFUF alternative — content discovery
+
+FFUF is especially useful for discovering exposed paths and common backup or configuration filenames in an authorized Academy lab.
+
+```bash
+ffuf -u 'https://YOUR-LAB-ID.web-security-academy.net/FUZZ' -w content-discovery.txt -mc all -ac
+```
+
+- Use a suitable, modest content-discovery wordlist.
+- Review status, size, words and lines; filter only after observing the baseline.
+- Open interesting results manually and assess whether the content is genuinely sensitive.
+- Keep all fuzzing inside the lab hostname.
+
+**Best tool:** FFUF for path discovery; Repeater/browser for confirming the disclosed content and its impact.
