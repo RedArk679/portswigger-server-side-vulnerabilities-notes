@@ -12,6 +12,7 @@ The repository's former Mermaid flowcharts have been replaced with native SVG po
 - [Path traversal](path-traversal.svg)
 - [Access control](access-control.svg)
 - [Authentication](authentication.svg)
+- [Username enumeration lab](username-enumeration.svg)
 - [SSRF](ssrf.svg)
 - [File upload](file-upload.svg)
 - [OS command injection](os-command-injection.svg)
