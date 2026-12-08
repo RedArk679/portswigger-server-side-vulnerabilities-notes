@@ -6,14 +6,7 @@ Official material: [Authentication vulnerabilities](https://portswigger.net/web-
 
 Authentication verifies that a user is who they claim to be. Weaknesses may exist in login, password reset, multi-factor authentication, or session handling.
 
-```mermaid
-flowchart TD
- A[User submits credentials] --> B[Server verifies identity]
- B --> C{Valid?}
- C -- No --> D[Reject safely]
- C -- Yes --> E[Create authenticated session]
- E --> F[Check authorization for each protected action]
-```
+![03-authentication poster](../images/authentication.svg)
 
 ## Username enumeration: what to compare
 
@@ -38,3 +31,19 @@ A single unusual response length is a lead, not proof. Repeat the comparison and
 6. Record the exact response distinction and why it reveals account validity.
 
 Use only Academy-provided accounts and wordlists. Official [authentication labs](https://portswigger.net/web-security/authentication).
+
+
+## FFUF alternative — username enumeration
+
+Capture the exact Academy login request in Burp, save a sanitized copy as `login.req`, and replace only the username value with `FUZZ`.
+
+```bash
+ffuf -request login.req -request-proto https -w usernames.txt -mc all -ac
+```
+
+- Keep the password and all other fields unchanged.
+- Review response size, words, lines, status and redirects for outliers.
+- Use Repeater to replay candidates and inspect the response body. A size difference alone is not confirmation.
+- Use only the Academy lab hostname and its intended candidate list.
+
+**Best tool:** FFUF for comparing a username list; Repeater for validating the response distinction manually.
