@@ -34,3 +34,9 @@ ffuf -u 'https://YOUR-LAB-ID.web-security-academy.net/FUZZ' -w content-paths.txt
 - Confirm any result manually; a discovered path does not prove an upload vulnerability.
 
 **Best tool:** Repeater for upload testing; FFUF only for authorized content-path discovery.
+
+
+## Individual lab walkthroughs
+
+- [Remote code execution via web shell upload](labs/remote-code-execution-via-web-shell-upload.md)
+- [Web shell upload via Content-Type restriction bypass](labs/web-shell-upload-content-type-restriction-bypass.md)

@@ -41,3 +41,12 @@ ffuf -u 'https://YOUR-LAB-ID.web-security-academy.net/account/FUZZ' -w candidate
 - Keep session tokens private; never commit them to your notes.
 
 **Best tool:** FFUF for controlled enumeration; Repeater for changing one ID and proving the authorization failure.
+
+
+## Individual lab walkthroughs
+
+- [Unprotected admin functionality](labs/unprotected-admin-functionality.md)
+- [Unprotected admin functionality with unpredictable URL](labs/unprotected-admin-functionality-unpredictable-url.md)
+- [User role controlled by request parameter](labs/user-role-controlled-by-request-parameter.md)
+- [User ID controlled by request parameter, with unpredictable user IDs](labs/user-id-controlled-by-request-parameter-unpredictable-user-ids.md)
+- [User ID controlled by request parameter with password disclosure](labs/user-id-controlled-by-request-parameter-password-disclosure.md)

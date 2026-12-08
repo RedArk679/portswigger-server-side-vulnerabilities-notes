@@ -47,3 +47,9 @@ ffuf -request login.req -request-proto https -w usernames.txt -mc all -ac
 - Use only the Academy lab hostname and its intended candidate list.
 
 **Best tool:** FFUF for comparing a username list; Repeater for validating the response distinction manually.
+
+
+## Individual lab walkthroughs
+
+- [Username enumeration via different responses](labs/username-enumeration-via-different-responses.md)
+- [2FA simple bypass](labs/2fa-simple-bypass.md)

@@ -38,3 +38,9 @@ ffuf -request sqli.req -request-proto https -w sqli-candidates.txt -mc all -ac
 Compare response body, status, length and repeatability in Repeater. For blind SQLi, use the Academy's intended method; FFUF timing differences alone are not proof.
 
 **Best tool:** FFUF for controlled candidate comparison; Repeater for query-context reasoning and confirmation.
+
+
+## Individual lab walkthroughs
+
+- [SQL injection in WHERE clause allowing retrieval of hidden data](labs/sqli-where-clause-hidden-data.md)
+- [SQL injection vulnerability allowing login bypass](labs/sqli-login-bypass.md)

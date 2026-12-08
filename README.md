@@ -1,17 +1,35 @@
-# PortSwigger Server-Side Vulnerabilities — Visual Notes & Lab Walkthroughs
+# PortSwigger Server-Side Vulnerabilities — Visual Notes & Complete Apprentice Lab Walkthroughs
 
-A practical, diagram-led study guide for PortSwigger Web Security Academy. Built around a repeatable Burp Suite workflow, plain-English explanations, annotated requests/responses, and lab-by-lab notes.
+A practical, visual companion for the official [Server-side vulnerabilities — Apprentice learning path](https://portswigger.net/web-security/learning-paths/server-side-vulnerabilities-apprentice).
+
+**Completion target: all 15 hands-on labs listed in the current 52-item path.** The path's 52 items include learning articles as well as labs; this repository's individual walkthrough collection covers every lab item in that path.
 
 ## Start here
 
 1. [Testing methodology](METHODOLOGY.md)
-2. [Study roadmap](ROADMAP.md)
-3. [Burp workflow diagram](diagrams/burp-workflow.md)
-4. Begin with [Path Traversal](01-path-traversal/README.md)
+2. [Complete lab index — all 15 labs](LAB-INDEX.md)
+3. [Study roadmap and progress tracker](ROADMAP.md)
+4. [Burp Suite workflow poster](diagrams/burp-workflow.md)
+5. [Visual poster gallery](images/README.md)
 
-## Topics
+## Complete lab walkthroughs
 
-| Topic | Notes |
+| Topic | Lab walkthroughs |
+|---|---:|
+| Path traversal | 1 |
+| Access control | 5 |
+| Authentication | 2 |
+| Server-side request forgery (SSRF) | 2 |
+| File upload vulnerabilities | 2 |
+| OS command injection | 1 |
+| SQL injection | 2 |
+| **Total** | **15** |
+
+Open [LAB-INDEX.md](LAB-INDEX.md) for every title and direct link.
+
+## Topic notes
+
+| Topic | Overview |
 |---|---|
 | Path traversal | [01](01-path-traversal/README.md) |
 | Access control | [02](02-access-control/README.md) |
@@ -24,23 +42,31 @@ A practical, diagram-led study guide for PortSwigger Web Security Academy. Built
 | Business logic | [09](09-business-logic/README.md) |
 | Information disclosure | [10](10-information-disclosure/README.md) |
 
-The official Apprentice learning path currently lists 52 learning items. This repository is an independent companion; always use the live Academy page for current lab titles and availability.
+The final three topic notes are supplementary study material, not additional labs in this particular 52-item Apprentice path.
 
-## Every lab walkthrough
+## What each walkthrough contains
 
-Each lab record should include: objective and difficulty; simple explanation; attack-flow diagram; reconnaissance; exact Burp actions; baseline and modified HTTP requests; response interpretation; payload explanation; troubleshooting; root cause and remediation; and a knowledge check.
+- Lab objective and required Academy credentials, where applicable
+- Plain-English explanation and attack-flow poster
+- Reconnaissance and the exact feature/request to locate
+- Numbered browser and Burp Suite actions
+- Request examples with placeholders for your own lab hostname/session
+- What to compare in the response and what confirms the issue
+- FFUF alternative or an explanation of why FFUF is not the right tool
+- Common mistakes, troubleshooting, root cause and remediation
+- Short knowledge check
 
-## Visual learning
+## Important lab note
 
-Diagrams are colourful SVG poster images with numbered steps, icons, arrows and clear security concepts. They render directly on GitHub and remain crisp when resized. See the [poster gallery](images/README.md).
+PortSwigger creates a unique lab hostname and session for each launch. Replace placeholders such as `YOUR-LAB-ID` and `YOUR-SESSION` with values from your own instance. Never copy another learner's lab secret, session cookie, or generated password.
 
 ## Responsible use
 
-Practice only in PortSwigger Academy labs, systems you own, or environments where you have explicit authorization. Do not use lab techniques against real targets without written permission.
+These procedures are written for the deliberately vulnerable PortSwigger Academy labs. Use them only in your own lab instance or another environment where you have explicit authorization.
 
 ## Official references
 
-- [Server-side vulnerabilities learning path](https://portswigger.net/web-security/learning-paths/server-side-vulnerabilities-apprentice)
+- [Server-side vulnerabilities — Apprentice learning path](https://portswigger.net/web-security/learning-paths/server-side-vulnerabilities-apprentice)
 - [All Web Security Academy labs](https://portswigger.net/web-security/all-labs)
 - [All learning materials](https://portswigger.net/web-security/all-materials)
 

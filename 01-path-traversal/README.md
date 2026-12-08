@@ -70,3 +70,8 @@ ffuf -u 'https://YOUR-LAB-ID.web-security-academy.net/image?filename=FUZZ' -w tr
 - Do not scan other hosts or use guessed file paths outside the lab.
 
 **Best tool:** Repeater for understanding path depth and validating the returned file; FFUF for repeatable candidate comparison.
+
+
+## Individual lab walkthroughs
+
+- [File path traversal, simple case](labs/file-path-traversal-simple-case.md)

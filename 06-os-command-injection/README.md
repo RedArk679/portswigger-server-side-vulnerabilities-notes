@@ -33,3 +33,8 @@ ffuf -request command-test.req -request-proto https -w command-inputs.txt -mc al
 Inspect interesting responses manually. For blind/time-delay labs, use Repeater and follow the Academy's exact controlled timing method instead.
 
 **Best tool:** FFUF for a small response-comparison set; Repeater for blind behavior and careful validation.
+
+
+## Individual lab walkthroughs
+
+- [OS command injection, simple case](labs/os-command-injection-simple-case.md)

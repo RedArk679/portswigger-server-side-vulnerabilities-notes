@@ -40,3 +40,9 @@ ffuf -u 'https://YOUR-LAB-ID.web-security-academy.net/fetch?url=FUZZ' -w lab-app
 - Inspect the backend response and verify the lab's intended evidence in Repeater.
 
 **Best tool:** Repeater for SSRF reasoning and validation; FFUF only for a narrow, authorized list of lab values.
+
+
+## Individual lab walkthroughs
+
+- [Basic SSRF against the local server](labs/basic-ssrf-against-local-server.md)
+- [Basic SSRF against another back-end system](labs/basic-ssrf-against-another-backend-system.md)

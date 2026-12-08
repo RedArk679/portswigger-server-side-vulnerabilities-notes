@@ -1,75 +1,96 @@
-# Lab walkthrough — Username enumeration via different responses
+# Lab walkthrough: Username enumeration via different responses
 
-**Level:** Apprentice  
-**Official lab:** [Username enumeration via different responses](https://portswigger.net/web-security/authentication/password-based)
+<badge>Apprentice</badge> <badge>PortSwigger Academy</badge>
+
+![Username enumeration poster](../../images/username-enumeration.svg)
+
+**Official lab:** [Username enumeration via different responses](https://portswigger.net/web-security/authentication/password-based/lab-username-enumeration-via-different-responses)
 
 ## Objective
 
-Identify a valid username by observing a consistent difference between the application's response to valid and invalid usernames. Then use the lab's intended workflow to complete the challenge.
+Identify a valid username, identify that account's password using the lab-provided candidate list, then log in and open the account page.
 
-## Mental model
+## The idea in plain English
 
-![Username enumeration workflow poster](../../images/username-enumeration.svg)
+The login function responds differently depending on whether the username exists. An invalid username produces one message, while a valid username with a wrong password produces another. That difference leaks account validity.
 
-## Step-by-step in Burp
+## Walkthrough
 
-1. Start the lab and open the login page.
-2. Enter a deliberately invalid username and any password, then submit.
-3. In Burp **Proxy → HTTP history**, find the login POST request.
-4. Right-click it and choose **Send to Repeater**.
-5. Send the request unchanged. Record the baseline response.
-6. Change only the username to another candidate. Keep the password and every other request detail unchanged.
-7. Send again. Compare:
-   - Status code
-   - Response length
-   - Response body and error message
-   - Redirect behavior
-8. If one username produces a different response, repeat the comparison to rule out a transient or dynamic response.
-9. Once you have a consistent candidate, use the lab's supplied username/password list and the intended Academy workflow to continue.
-10. Verify the lab completion message. Record the confirmed username and the exact response difference.
+### 1. Establish a baseline
 
-## What does a different response length mean?
+1. Launch the lab and open the login page.
+2. Submit a made-up username and password.
+3. In Burp **Proxy → HTTP history**, locate `POST /login`.
+4. Send it to **Intruder**.
+5. Keep the password fixed and mark only the username value as the payload position.
 
-A response-length difference is a **signal to investigate**, not proof by itself. The server may include different error text, dynamic tokens, or other content. Open the response body and identify the exact difference.
+### 2. Enumerate usernames
 
-![Username enumeration workflow poster](../../images/username-enumeration.svg)
+1. Choose a **Sniper** attack.
+2. In Payloads, select **Simple list**.
+3. Paste the candidate usernames supplied by the lab.
+4. Start the attack.
+5. Compare response lengths and bodies.
+6. Most invalid candidates should return an `Invalid username` message. One valid candidate should instead produce an `Incorrect password` response.
+7. Record that username.
 
-## Common mistakes
+Do not select a username based on response length alone. Open the outlier response and verify the message difference.
 
-- Changing username and password together.
-- Comparing requests with different cookies or CSRF tokens.
-- Treating a single length difference as confirmation.
-- Looking only at the status code.
-- Forgetting to repeat a promising comparison.
+### 3. Enumerate the password
 
-## Evidence to save
+1. Return to the captured login request.
+2. Clear the username payload position and insert the valid username you found.
+3. Mark only the password value as the payload position.
+4. Replace the Intruder payload list with the candidate passwords supplied by the lab.
+5. Start the attack.
+6. Compare status codes and response messages. A successful login typically produces a redirect (often 302), while failed attempts return the login page.
+7. Record the password associated with the successful response.
 
-- Baseline request/response for invalid username.
-- Candidate request/response.
-- The exact response text or structural difference.
-- Repeat test showing the difference is consistent.
-- Lab completion confirmation.
+### 4. Confirm the credentials
 
-## Why this matters in a real assessment
+Log in through the browser using the discovered username and password. Open **My account** to complete the lab.
 
-Username enumeration can make later password attacks more efficient and can reveal account existence. Report the issue with evidence, affected endpoint, practical impact, and remediation such as generic authentication errors and consistent response behavior. Rate limiting and monitoring are also important, but do not replace safe response design.
+## Example request shape
 
+```http
+POST /login HTTP/2
+Host: YOUR-LAB-ID.web-security-academy.net
+Content-Type: application/x-www-form-urlencoded
 
-## FFUF alternative — automate the username comparison
+username=FUZZ&password=STATIC-TEST-VALUE
+```
 
-FFUF can submit a supplied username list while keeping the rest of the captured login request unchanged.
+For the second stage, keep the valid username fixed and replace the password with `FUZZ`.
 
-1. Capture the login POST request in Burp and save a sanitized copy as `login.req`.
-2. Replace only the username value in the request with `FUZZ`. Keep the password, cookies, CSRF token and other fields as required by the live lab.
-3. Use a candidate list supplied for the Academy exercise.
+## FFUF alternative
+
+FFUF can automate the username comparison if you save the exact login request from Burp and replace only the username value with `FUZZ`.
 
 ```bash
 ffuf -request login.req -request-proto https -w usernames.txt -mc all -ac
 ```
 
-- Review response size, words, lines, status and redirects for outliers.
-- Re-send interesting candidates in Burp Repeater and inspect the exact response body.
-- If the lab uses a dynamic CSRF token, refresh the request before running FFUF; an expired token can make all responses misleading.
-- A different response length is only a lead. Repeat the comparison and verify the candidate using the lab's intended workflow.
+Then edit a fresh copy of the request so the valid username is fixed and the password value is `FUZZ`:
 
-**When to choose which tool:** FFUF is useful for comparing a username list; Repeater is better for understanding why two individual responses differ.
+```bash
+ffuf -request login-password.req -request-proto https -w passwords.txt -mc all -ac
+```
+
+Review response length, words, lines, status and redirects. If the lab uses a changing CSRF token, refresh the request before the run. Burp Intruder is usually easier for this two-stage exercise because you can inspect and compare responses in one place.
+
+## Troubleshooting
+
+- **All lengths look identical:** inspect the response text; compare the exact error messages.
+- **No 302 appears:** verify the username and that the password list is the lab-provided list.
+- **FFUF returns the same result for every candidate:** check that `FUZZ` replaced the correct form field and that the session/CSRF token is current.
+- **A response is unusually long:** inspect it manually before treating it as a valid account.
+
+## Remediation
+
+Use generic login errors that do not reveal whether the username exists. Apply consistent response behavior, rate limiting, monitoring, and multi-factor authentication.
+
+## Check your understanding
+
+1. What response difference revealed a valid username?
+2. Why did you enumerate the username before the password?
+3. Why is a redirect useful evidence but not the only thing to inspect?
