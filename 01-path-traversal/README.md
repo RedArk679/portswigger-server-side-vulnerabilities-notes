@@ -8,14 +8,7 @@ A website may load an image using a filename supplied in a request. If the serve
 
 ## Visual model
 
-```mermaid
-flowchart TD
- A[Request contains filename] --> B[Server builds filesystem path]
- B --> C{Resolved path stays in allowed folder?}
- C -- Yes --> D[Return intended file]
- C -- No --> E[Path escapes intended folder]
- E --> F[Potential unauthorized file read]
-```
+![01-path-traversal poster](../images/path-traversal.svg)
 
 ## Lab: File path traversal, simple case — Apprentice
 
@@ -61,3 +54,19 @@ flowchart TD
 3. What evidence proved the target file was returned?
 4. Why is status code alone insufficient?
 5. What server-side check prevents directory escape?
+
+
+## FFUF alternative — controlled filename fuzzing
+
+FFUF can automate a small, lab-specific candidate list against the filename parameter. It does not understand filesystem context, so use it to compare responses—not to declare a traversal finding.
+
+```bash
+ffuf -u 'https://YOUR-LAB-ID.web-security-academy.net/image?filename=FUZZ' -w traversal-candidates.txt -mc all -ac
+```
+
+- Replace the URL and parameter with the request you captured.
+- Build the wordlist from traversal patterns taught in the current Academy lab.
+- Compare response body, content type and length; inspect interesting results manually in Repeater.
+- Do not scan other hosts or use guessed file paths outside the lab.
+
+**Best tool:** Repeater for understanding path depth and validating the returned file; FFUF for repeatable candidate comparison.
