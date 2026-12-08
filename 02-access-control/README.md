@@ -6,14 +6,7 @@ Official material: [Access control vulnerabilities](https://portswigger.net/web-
 
 Authentication asks **who are you?** Authorization asks **what are you allowed to do?** Access control is broken when the server fails to check permissions for the requested object or action.
 
-```mermaid
-flowchart TD
- A[User sends request] --> B[Server identifies session]
- B --> C[Check permission for this object and action]
- C --> D{Authorized?}
- D -- Yes --> E[Perform action]
- D -- No --> F[Reject request]
-```
+![02-access-control poster](../images/access-control.svg)
 
 ## What to test in a lab
 
@@ -32,3 +25,19 @@ flowchart TD
 - **Unprotected functionality:** a sensitive function is reachable without proper authorization.
 
 Create a subfolder for each exact lab title and capture baseline request, modified request, response, missing authorization check, and remediation.
+
+
+## FFUF alternative — endpoint and object-ID discovery
+
+FFUF can enumerate candidate paths or test a controlled set of object identifiers. It cannot decide whether access is authorized; compare responses while logged in as the lab's supplied users.
+
+```bash
+ffuf -u 'https://YOUR-LAB-ID.web-security-academy.net/account/FUZZ' -w candidate-ids.txt -H 'Cookie: session=YOUR-LAB-SESSION' -mc all -ac
+```
+
+- Use only IDs and endpoints relevant to the Academy lab.
+- Repeat with the second lab account's own session cookie.
+- Compare the actual returned object and permissions, not just status codes.
+- Keep session tokens private; never commit them to your notes.
+
+**Best tool:** FFUF for controlled enumeration; Repeater for changing one ID and proving the authorization failure.
