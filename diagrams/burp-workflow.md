@@ -1,19 +1,6 @@
 # Burp Suite workflow
 
-```mermaid
-flowchart TD
- A[Browser action] --> B[Burp Proxy records traffic]
- B --> C[HTTP history]
- C --> D[Select relevant request]
- D --> E[Send to Repeater]
- E --> F[Preserve baseline]
- F --> G[Change one input]
- G --> H[Send]
- H --> I[Compare response]
- I --> J{Meaningful evidence?}
- J -- No --> G
- J -- Yes --> K[Document result and fix]
-```
+![Burp Suite workflow poster](../images/burp-workflow.svg)
 
 ## Tool roles
 
