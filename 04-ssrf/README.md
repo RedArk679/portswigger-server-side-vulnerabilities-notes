@@ -6,14 +6,7 @@ Official material: [SSRF](https://portswigger.net/web-security/ssrf)
 
 SSRF occurs when an application makes a server-side request to a destination influenced by user input. The server may be able to reach internal systems that your browser cannot.
 
-```mermaid
-flowchart LR
- T[Tester / browser] -->|URL or host input| A[Target application]
- A -->|Server-side request| I[Internal or external destination]
- I --> R[Response / side effect]
- R --> A
- A --> T
-```
+![04-ssrf poster](../images/ssrf.svg)
 
 ## What to inspect
 
@@ -32,3 +25,18 @@ flowchart LR
 6. Determine whether the server made the request by examining the lab's observable response or completion condition.
 
 Official [SSRF labs](https://portswigger.net/web-security/ssrf).
+
+
+## FFUF alternative — limited destination-value testing
+
+FFUF is not an SSRF scanner and must not be used to probe internal networks. In an Academy lab, it can compare a short list of lab-provided destination values in the captured URL parameter.
+
+```bash
+ffuf -u 'https://YOUR-LAB-ID.web-security-academy.net/fetch?url=FUZZ' -w lab-approved-destinations.txt -mc all -ac
+```
+
+- Use only destination values explicitly provided or required by the lab.
+- Do not substitute private IP ranges, cloud metadata addresses, or unrelated hosts.
+- Inspect the backend response and verify the lab's intended evidence in Repeater.
+
+**Best tool:** Repeater for SSRF reasoning and validation; FFUF only for a narrow, authorized list of lab values.
