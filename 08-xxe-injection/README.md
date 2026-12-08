@@ -6,14 +6,7 @@ Official material: [XXE injection](https://portswigger.net/web-security/xxe)
 
 XXE occurs when an application parses attacker-controlled XML and allows external entity references to be resolved unsafely. Depending on parser configuration, this can expose local resources or trigger server-side network requests.
 
-```mermaid
-flowchart TD
- A[XML input] --> B[XML parser]
- B --> C{External entity resolution enabled?}
- C -- No --> D[Parse safely / reject]
- C -- Yes --> E[Resolve external entity]
- E --> F[Possible local file or network access]
-```
+![08-xxe-injection poster](../images/xxe.svg)
 
 ## What to inspect
 
@@ -23,3 +16,16 @@ flowchart TD
 - Whether external entity resolution is disabled.
 
 Use the intentionally vulnerable Academy environment only. Official [XXE labs](https://portswigger.net/web-security/xxe).
+
+
+## FFUF alternative — limited XML-body variation
+
+FFUF is not ideal for constructing or understanding complex XML documents. Burp Repeater is normally the better tool. If a lab calls for comparing a few prebuilt XML test bodies, save the captured request as `xxe.req`, place `FUZZ` at the intended XML value, and use a lab-only wordlist.
+
+```bash
+ffuf -request xxe.req -request-proto https -w xml-test-values.txt -mc all -ac
+```
+
+Use only XML test content explicitly relevant to the Academy lab. Inspect parser responses manually; a server error is not proof of XXE.
+
+**Best tool:** Repeater for XML structure and parser behavior; FFUF only for a small, controlled set of body-value variations.
