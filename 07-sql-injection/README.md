@@ -3,6 +3,11 @@
 Official material: [SQL injection](https://portswigger.net/web-security/sql-injection)
 
 
+
+## Visual learning poster
+
+![sql-injection poster](../images/learning-posters/sql-injection.svg)
+
 ## Visual learning poster
 
 ![sql injection visual learning poster](../images/learning-posters/sql-injection.svg)
