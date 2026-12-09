@@ -2,6 +2,11 @@
 
 Official material: [Information disclosure](https://portswigger.net/web-security/information-disclosure)
 
+
+## Visual learning poster
+
+![information-disclosure poster](../images/learning-posters/information-disclosure.svg)
+
 ## Explain it simply
 
 Information disclosure occurs when an application reveals information that users do not need and should not receive. The information may help someone understand the system or find further attack paths.
