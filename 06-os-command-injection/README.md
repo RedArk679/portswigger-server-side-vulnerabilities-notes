@@ -2,6 +2,12 @@
 
 Official material: [OS command injection](https://portswigger.net/web-security/os-command-injection)
 
+
+## Visual learning poster
+
+![os command injection visual learning poster](../images/learning-posters/os-command-injection.svg)
+
+
 ## Explain it simply
 
 Command injection occurs when untrusted input is incorporated into an operating-system command in a way that lets the input alter what the server executes.
