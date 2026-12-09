@@ -2,6 +2,12 @@
 
 Official material: [SQL injection](https://portswigger.net/web-security/sql-injection)
 
+
+## Visual learning poster
+
+![sql injection visual learning poster](../images/learning-posters/sql-injection.svg)
+
+
 ## Explain it simply
 
 SQL injection happens when application input changes the structure or meaning of a database query instead of being treated only as data.
