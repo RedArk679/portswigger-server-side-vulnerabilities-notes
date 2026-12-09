@@ -3,6 +3,11 @@
 Official material: [Path traversal](https://portswigger.net/web-security/file-path-traversal)
 
 
+
+## Visual learning poster
+
+![path-traversal poster](../images/learning-posters/path-traversal.svg)
+
 ## Visual learning poster
 
 ![path traversal visual learning poster](../images/learning-posters/path-traversal.svg)
