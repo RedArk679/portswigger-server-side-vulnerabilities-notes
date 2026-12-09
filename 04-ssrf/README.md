@@ -2,6 +2,12 @@
 
 Official material: [SSRF](https://portswigger.net/web-security/ssrf)
 
+
+## Visual learning poster
+
+![ssrf visual learning poster](../images/learning-posters/ssrf.svg)
+
+
 ## Explain it simply
 
 SSRF occurs when an application makes a server-side request to a destination influenced by user input. The server may be able to reach internal systems that your browser cannot.
