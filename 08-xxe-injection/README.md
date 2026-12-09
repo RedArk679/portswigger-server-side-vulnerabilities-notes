@@ -3,6 +3,11 @@
 Official material: [XXE injection](https://portswigger.net/web-security/xxe)
 
 
+
+## Visual learning poster
+
+![xxe-injection poster](../images/learning-posters/xxe-injection.svg)
+
 ## Visual learning poster
 
 ![xxe injection visual learning poster](../images/learning-posters/xxe-injection.svg)
