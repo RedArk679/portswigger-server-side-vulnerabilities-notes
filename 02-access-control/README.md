@@ -2,6 +2,12 @@
 
 Official material: [Access control vulnerabilities](https://portswigger.net/web-security/access-control)
 
+
+## Visual learning poster
+
+![access control visual learning poster](../images/learning-posters/access-control.svg)
+
+
 ## Explain it simply
 
 Authentication asks **who are you?** Authorization asks **what are you allowed to do?** Access control is broken when the server fails to check permissions for the requested object or action.
