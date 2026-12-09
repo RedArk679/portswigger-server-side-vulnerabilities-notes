@@ -2,6 +2,12 @@
 
 Official material: [Business logic vulnerabilities](https://portswigger.net/web-security/logic-flaws)
 
+
+## Visual learning poster
+
+![business logic visual learning poster](../images/learning-posters/business-logic.svg)
+
+
 ## Explain it simply
 
 A business logic flaw occurs when the application implements a workflow but fails to enforce an important business rule. The code may run as designed while the design itself allows an unexpected sequence or value.
