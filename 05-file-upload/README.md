@@ -3,6 +3,11 @@
 Official material: [File upload vulnerabilities](https://portswigger.net/web-security/file-upload)
 
 
+
+## Visual learning poster
+
+![file-upload poster](../images/learning-posters/file-upload.svg)
+
 ## Visual learning poster
 
 ![file upload visual learning poster](../images/learning-posters/file-upload.svg)
