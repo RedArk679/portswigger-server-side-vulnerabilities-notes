@@ -2,6 +2,12 @@
 
 Official material: [XXE injection](https://portswigger.net/web-security/xxe)
 
+
+## Visual learning poster
+
+![xxe injection visual learning poster](../images/learning-posters/xxe-injection.svg)
+
+
 ## Explain it simply
 
 XXE occurs when an application parses attacker-controlled XML and allows external entity references to be resolved unsafely. Depending on parser configuration, this can expose local resources or trigger server-side network requests.
