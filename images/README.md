@@ -41,3 +41,16 @@ These posters use the same clean, color-coded, step-by-step style as the SSRF ex
 - [xxe poster](learning-posters/xxe.svg)
 - [business logic poster](learning-posters/business-logic.svg)
 - [information disclosure poster](learning-posters/information-disclosure.svg)
+
+## New colorful learning posters
+
+- [path traversal poster](learning-posters/path-traversal.svg)
+- [access control poster](learning-posters/access-control.svg)
+- [authentication poster](learning-posters/authentication.svg)
+- [ssrf poster](learning-posters/ssrf.svg)
+- [file upload poster](learning-posters/file-upload.svg)
+- [os command injection poster](learning-posters/os-command-injection.svg)
+- [sql injection poster](learning-posters/sql-injection.svg)
+- [xxe poster](learning-posters/xxe.svg)
+- [business logic poster](learning-posters/business-logic.svg)
+- [information disclosure poster](learning-posters/information-disclosure.svg)
