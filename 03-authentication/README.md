@@ -2,6 +2,12 @@
 
 Official material: [Authentication vulnerabilities](https://portswigger.net/web-security/authentication)
 
+
+## Visual learning poster
+
+![authentication visual learning poster](../images/learning-posters/authentication.svg)
+
+
 ## Explain it simply
 
 Authentication verifies that a user is who they claim to be. Weaknesses may exist in login, password reset, multi-factor authentication, or session handling.
