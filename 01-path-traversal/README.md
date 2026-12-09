@@ -2,6 +2,12 @@
 
 Official material: [Path traversal](https://portswigger.net/web-security/file-path-traversal)
 
+
+## Visual learning poster
+
+![path traversal visual learning poster](../images/learning-posters/path-traversal.svg)
+
+
 ## Explain it simply
 
 A website may load an image using a filename supplied in a request. If the server uses that input to build a filesystem path without ensuring the final path stays inside the intended directory, the input may point somewhere else on the server.
