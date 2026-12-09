@@ -3,6 +3,11 @@
 Official material: [Access control vulnerabilities](https://portswigger.net/web-security/access-control)
 
 
+
+## Visual learning poster
+
+![access-control poster](../images/learning-posters/access-control.svg)
+
 ## Visual learning poster
 
 ![access control visual learning poster](../images/learning-posters/access-control.svg)
