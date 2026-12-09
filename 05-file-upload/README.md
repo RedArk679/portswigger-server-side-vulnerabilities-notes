@@ -2,6 +2,12 @@
 
 Official material: [File upload vulnerabilities](https://portswigger.net/web-security/file-upload)
 
+
+## Visual learning poster
+
+![file upload visual learning poster](../images/learning-posters/file-upload.svg)
+
+
 ## Explain it simply
 
 An upload feature is unsafe when the server trusts the filename, extension, MIME type, or content without validating what is actually stored and how it will be served.
