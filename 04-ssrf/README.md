@@ -3,6 +3,11 @@
 Official material: [SSRF](https://portswigger.net/web-security/ssrf)
 
 
+
+## Visual learning poster
+
+![ssrf poster](../images/learning-posters/ssrf.svg)
+
 ## Visual learning poster
 
 ![ssrf visual learning poster](../images/learning-posters/ssrf.svg)
