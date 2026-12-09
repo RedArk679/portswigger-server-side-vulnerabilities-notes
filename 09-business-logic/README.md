@@ -3,6 +3,11 @@
 Official material: [Business logic vulnerabilities](https://portswigger.net/web-security/logic-flaws)
 
 
+
+## Visual learning poster
+
+![business-logic poster](../images/learning-posters/business-logic.svg)
+
 ## Visual learning poster
 
 ![business logic visual learning poster](../images/learning-posters/business-logic.svg)
