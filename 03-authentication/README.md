@@ -3,6 +3,11 @@
 Official material: [Authentication vulnerabilities](https://portswigger.net/web-security/authentication)
 
 
+
+## Visual learning poster
+
+![authentication poster](../images/learning-posters/authentication.svg)
+
 ## Visual learning poster
 
 ![authentication visual learning poster](../images/learning-posters/authentication.svg)
